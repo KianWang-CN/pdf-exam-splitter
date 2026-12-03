@@ -1,7 +1,9 @@
 // 注意：每次发版必须同步修改 CACHE_NAME 与 APP_VERSION。
 // 否则 sw.js 内容不变，浏览器不会触发更新，旧版 app.js / pdf-splitter.js 会被永久缓存（已踩过的坑）。
 const APP_VERSION = '1.4.0';
-const CACHE_NAME = `pdf-exam-splitter-v${APP_VERSION}`;
+// 缓存修订号：产品版本不变但需要让已安装 PWA 丢掉旧缓存时递增（如本次触控修复）。
+const CACHE_REVISION = 'r2';
+const CACHE_NAME = `pdf-exam-splitter-v${APP_VERSION}-${CACHE_REVISION}`;
 const V = `?v=${APP_VERSION}`;
 const APP_SHELL = [
   './',

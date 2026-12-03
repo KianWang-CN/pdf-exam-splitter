@@ -291,7 +291,40 @@ button:disabled { cursor: not-allowed; opacity: 0.45; }
 }
 .range-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 7px; }
 .range-edge { color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
-input[type="range"] { width: 100%; min-width: 0; accent-color: var(--primary); }
+input[type="range"] {
+  width: 100%;
+  min-width: 0;
+  height: 28px;
+  background: transparent;
+  accent-color: var(--primary);
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #d7e5dd;
+}
+input[type="range"]::-webkit-slider-thumb {
+  width: 22px;
+  height: 22px;
+  margin-top: -7px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 1px 4px rgba(16, 24, 40, 0.3);
+  -webkit-appearance: none;
+  appearance: none;
+}
+input[type="range"]::-moz-range-track { height: 8px; border-radius: 999px; background: #d7e5dd; }
+input[type="range"]::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--primary);
+}
 .text-input {
   width: 100%;
   min-height: 34px;
@@ -482,6 +515,40 @@ input[type="range"] { width: 100%; min-width: 0; accent-color: var(--primary); }
   .tab { padding: 4px 8px; font-size: 12px; }
   .install-banner { align-items: flex-start; flex-direction: column; gap: 6px; }
   .install-actions { align-self: flex-end; }
+}
+
+/* ---------- Touch targets: every control offers a >=44px hit area on phone/tablet ---------- */
+@media (max-width: 899px) {
+  .btn,
+  .btn--sm,
+  .btn--block,
+  .mini-btn,
+  .preset-chip,
+  .tab,
+  .option-card,
+  .icon-btn,
+  .icon-btn--sm,
+  .icon-btn--pager,
+  .text-btn,
+  .text-input,
+  .fold summary,
+  .install-banner .btn--sm,
+  .install-banner .text-btn,
+  .topbar__side .btn--sm {
+    min-height: 44px;
+  }
+  .btn--sm { padding-top: 8px; padding-bottom: 8px; }
+  .mini-btn { padding: 8px 12px; }
+  .tab { padding: 8px 12px; font-size: 12.5px; }
+  .preset-chip { padding: 8px 12px; }
+  .icon-btn, .icon-btn--sm { width: 44px; height: 44px; }
+  .icon-btn--pager { width: 44px; height: 44px; }
+  .text-btn { padding: 8px 10px; }
+  .text-input { padding: 10px; }
+  .fold summary { padding: 8px 10px; }
+  .topbar__side .btn--sm { padding: 8px 10px; }
+  .actions__row .btn { min-height: 44px; }
+  input[type="range"] { height: 44px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
