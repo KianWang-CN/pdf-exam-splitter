@@ -1,7 +1,7 @@
 {
-  "name": "PDF试卷切分助手",
-  "short_name": "试卷切分",
-  "description": "纯前端离线PDF试卷切分工具，一页拆两页，适配A4打印。",
+  "name": "PDF切分助手",
+  "short_name": "切分助手",
+  "description": "纯前端离线PDF切分工具：一页拆两页，输出标准A4，可直接打印。",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

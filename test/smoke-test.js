@@ -126,7 +126,7 @@ async function makeSamplePdf() {
 }
 
 (async () => {
-  assert.strictEqual(Splitter.makeOutputName('数学试卷.pdf'), '数学试卷_切分后.pdf');
+  assert.strictEqual(Splitter.makeOutputName('数学练习.pdf'), '数学练习_切分后.pdf');
   const ranges = Splitter.parsePageRanges('1-2, 4', 5);
   assert.deepStrictEqual([...ranges.indexes], [0, 1, 3]);
 

@@ -216,6 +216,7 @@
       state.resultBlob = null;
       state.resultDoc = null;
       state.outputName = Core.makeOutputName(file.name);
+      invalidateResult();
 
       el.fileName.textContent = file.name;
       el.fileStats.textContent = `${pageCount} 页 · ${Core.formatBytes(file.size)}`;
@@ -224,7 +225,7 @@
       autoRecommendDirection();
       updateRangeHelp();
       updateActionState();
-      setBusy(false, 'PDF已导入，可直接开始切分。');
+      setBusy(false);
       await renderPreview();
     } catch (err) {
       resetFile();
@@ -264,7 +265,9 @@
     revokeResultUrl();
     updateActionState();
     updateRangeHelp();
-    setProgressText('请先选择PDF文件。');
+    el.progressPanel.hidden = true;
+    el.progressBar.style.width = '0%';
+    setProgressText('准备中…');
   }
 
   function setDirection(direction, userChanged) {
@@ -324,10 +327,10 @@
 
   function applyPreset(name, notify = true) {
     const preset = {
-      a3: { direction: 'vertical', ratio: 50, label: 'A3试卷对半' },
+      a3: { direction: 'vertical', ratio: 50, label: 'A3对半' },
       columns: { direction: 'vertical', ratio: 50, label: '双栏文档' },
       stacked: { direction: 'horizontal', ratio: 50, label: '上下分卷' },
-    }[name] || { direction: 'vertical', ratio: 50, label: 'A3试卷对半' };
+    }[name] || { direction: 'vertical', ratio: 50, label: 'A3对半' };
     state.activePreset = name || 'a3';
     setDirection(preset.direction, false);
     setRatio(preset.ratio, false);
@@ -479,12 +482,12 @@
     }
     wrap.appendChild(shell);
 
-    const note = document.createElement('div');
-    note.className = selected ? 'preview-note' : 'preview-note warn';
-    note.textContent = selected
-      ? '红色虚线为切割位。'
-      : '该页不在切分范围内，导出时将保持原样。';
-    wrap.appendChild(note);
+    if (!selected) {
+      const note = document.createElement('div');
+      note.className = 'preview-note warn';
+      note.textContent = '该页不在切分范围内，导出时将保持原样。';
+      wrap.appendChild(note);
+    }
     el.previewStage.replaceChildren(wrap);
   }
 
@@ -593,6 +596,10 @@
       el.resultPreview.innerHTML = '';
       el.resultStats.textContent = '';
     }
+    if (!state.processing) {
+      el.progressPanel.hidden = true;
+      el.progressBar.style.width = '0%';
+    }
     updateActionState();
   }
 
@@ -643,7 +650,7 @@
       state.resultUrl = URL.createObjectURL(state.resultBlob);
       const a = document.createElement('a');
       a.href = state.resultUrl;
-      a.download = state.outputName || '试卷_切分后.pdf';
+      a.download = state.outputName || '切分后.pdf';
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -660,17 +667,17 @@
       if (isNativeApp() && NativeShare && getCapPlugin('Filesystem')) {
         const saved = await writeResultFile('CACHE');
         await NativeShare.share({
-          title: '切分后的试卷PDF',
-          text: 'PDF试卷切分助手已在本机生成文件。',
+          title: '切分后的PDF',
+          text: 'PDF切分助手已在本机生成文件。',
           url: saved.uri,
           dialogTitle: '分享切分后的PDF',
         });
         return;
       }
 
-      const file = new File([state.resultBlob], state.outputName || '试卷_切分后.pdf', { type: 'application/pdf' });
+      const file = new File([state.resultBlob], state.outputName || '切分后.pdf', { type: 'application/pdf' });
       if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
-        await navigator.share({ title: '切分后的试卷PDF', text: 'PDF试卷切分助手已在本机生成文件。', files: [file] });
+        await navigator.share({ title: '切分后的PDF', text: 'PDF切分助手已在本机生成文件。', files: [file] });
       } else {
         await downloadResult();
         toast('当前浏览器不支持系统分享，已改为保存到本地。');
@@ -707,7 +714,7 @@
     if (!Filesystem || !state.resultBlob) throw new Error('原生文件保存能力不可用。');
     const base64 = await blobToBase64(state.resultBlob);
     return await Filesystem.writeFile({
-      path: state.outputName || '试卷_切分后.pdf',
+      path: state.outputName || '切分后.pdf',
       data: base64,
       directory,
       recursive: true,
@@ -804,6 +811,8 @@
     if (busy) {
       el.progressPanel.hidden = false;
       el.progressBar.style.width = '0%';
+    } else if (!state.processing) {
+      el.progressPanel.hidden = true;
     }
     if (message) setProgressText(message);
   }
@@ -838,10 +847,10 @@
   function updatePrivacyStatus() {
     if (navigator.onLine) {
       el.privacyDot.className = 'status-dot';
-      el.privacyText.textContent = '本工具不上传文件；联网仅用于首次打开/更新页面资源。';
+      el.privacyText.textContent = '本地处理';
     } else {
       el.privacyDot.className = 'status-dot is-offline';
-      el.privacyText.textContent = '当前离线：PWA缓存生效，仍可正常切分PDF。';
+      el.privacyText.textContent = '离线可用';
     }
   }
 

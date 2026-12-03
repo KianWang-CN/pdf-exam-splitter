@@ -130,13 +130,10 @@ try {
   $dist = Join-Path $ProjectRoot 'dist'
   New-Item -ItemType Directory -Force -Path $dist | Out-Null
   $srcApk = Join-Path $ProjectRoot 'android\app\build\outputs\apk\debug\app-debug.apk'
-  $dstApk = Join-Path $dist 'pdf-exam-splitter-v1.3.1-debug.apk'
-  $cnName = 'PDF' + [char]0x8BD5 + [char]0x5377 + [char]0x5207 + [char]0x5206 + [char]0x52A9 + [char]0x624B + '-v1.3.1-debug.apk'
-  $dstApkCn = Join-Path $dist $cnName
+  $outName = 'PDF' + [char]0x5207 + [char]0x5206 + [char]0x52A9 + [char]0x624B + '-v1.4.0-debug.apk'
+  $dstApk = Join-Path $dist $outName
   Copy-Item -LiteralPath $srcApk -Destination $dstApk -Force
-  Copy-Item -LiteralPath $srcApk -Destination $dstApkCn -Force
   Write-Host "APK generated: $dstApk"
-  Write-Host "APK generated: $dstApkCn"
 } finally {
   Pop-Location
 }

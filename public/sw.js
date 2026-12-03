@@ -1,6 +1,6 @@
 // 注意：每次发版必须同步修改 CACHE_NAME 与 APP_VERSION。
 // 否则 sw.js 内容不变，浏览器不会触发更新，旧版 app.js / pdf-splitter.js 会被永久缓存（已踩过的坑）。
-const APP_VERSION = '1.3.1';
+const APP_VERSION = '1.4.0';
 const CACHE_NAME = `pdf-exam-splitter-v${APP_VERSION}`;
 const V = `?v=${APP_VERSION}`;
 const APP_SHELL = [

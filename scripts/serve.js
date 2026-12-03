@@ -40,5 +40,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(port, '127.0.0.1', () => {
-  console.log(`PDF试卷切分助手已启动：http://127.0.0.1:${port}`);
+  console.log(`PDF切分助手已启动：http://127.0.0.1:${port}`);
 });

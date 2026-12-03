@@ -1,8 +1,8 @@
 {
   "name": "pdf-exam-splitter",
-  "version": "1.3.1",
+  "version": "1.4.0",
   "private": true,
-  "description": "PDF试卷切分助手：纯前端离线PWA，将一页PDF按左右/上下切成两页。",
+  "description": "PDF切分助手：纯前端离线PWA，将一页PDF按左右/上下切成两页。",
   "scripts": {
     "start": "node scripts/serve.js",
     "test": "node test/smoke-test.js",

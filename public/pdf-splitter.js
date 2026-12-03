@@ -29,7 +29,7 @@
   }
 
   function makeOutputName(fileName) {
-    const safeName = (fileName || '试卷.pdf').replace(/[\\/:*?"<>|]/g, '_');
+    const safeName = (fileName || '文档.pdf').replace(/[\\/:*?"<>|]/g, '_');
     return safeName.replace(/\.pdf$/i, '') + '_切分后.pdf';
   }
 
@@ -177,9 +177,9 @@
     if (totalPages > MAX_PAGE_COUNT) throw new Error(`暂不支持超过 ${MAX_PAGE_COUNT} 页的PDF。`);
 
     const out = await PDFDocument.create();
-    out.setTitle('PDF试卷切分结果');
-    out.setProducer('PDF试卷切分助手（离线版）');
-    out.setCreator('PDF试卷切分助手');
+    out.setTitle('PDF切分结果');
+    out.setProducer('PDF切分助手（离线版）');
+    out.setCreator('PDF切分助手');
     out.setCreationDate(new Date());
     out.setModificationDate(new Date());
 
